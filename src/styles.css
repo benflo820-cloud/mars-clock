@@ -1,0 +1,333 @@
+:root {
+  --bg: #000000;
+  --card: #111111;
+  --stroke: #2b2b2b;
+  --orange: #ff3600;
+  --text: #ffffff;
+  --muted: rgba(255, 255, 255, 0.45);
+  --mono: "Azeret Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse 55% 50% at 33% 48%, #1f0a00 0%, #0c0300 50%, #000000 78%),
+    #000000;
+  color: var(--text);
+  font-family: "Azeret Mono", ui-monospace, monospace;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.app {
+  position: relative;
+  height: 100%;
+  padding: clamp(16px, 3.2vw, 36px);
+  padding-right: clamp(16px, 20vw, 310px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  width: fit-content;
+  overflow: visible;
+}
+
+.stage {
+  height: 100%;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.stage * {
+  pointer-events: auto;
+}
+
+.marsBackground {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.marsCanvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: flex;
+  flex-direction: column;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* ── Clock card ─────────────────────────────────────────── */
+
+.clockCard {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 40px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 440px;
+}
+
+/* ── Header group (tz button + big time, 36px internal gap) ── */
+
+.clockHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* Timezone button */
+.tzButton {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  cursor: pointer;
+  gap: 8px;
+  position: relative;
+}
+
+.tzButtonText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tzButtonLabel {
+  font-size: 14px;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.tzButtonSublabel {
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+}
+
+/* Invisible select sits on top of the whole button */
+.tzSelect {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.tzChevron {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* Big time */
+.bigTimeRow {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.bigTime {
+  font-size: clamp(60px, 6.5vw, 88px);
+  font-weight: 100;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-family: "Jura", sans-serif;
+  color: var(--text);
+}
+
+.bigTimeSec {
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 100;
+  letter-spacing: -0.01em;
+  font-family: "Jura", sans-serif;
+  color: var(--text);
+  opacity: 0.75;
+}
+
+/* ── Sol Cycle section ──────────────────────────────────── */
+
+.solCycle {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.solCycleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.solCycleTitle {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.solCycleBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background: var(--orange);
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: black;
+  letter-spacing: 0.02em;
+}
+
+/* Sol progress bar */
+.solBarTrack {
+  position: relative;
+  height: 80px;
+  background: var(--orange);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Centre tick row — 1px wide × 3px tall marks with inset from both edges */
+.solBarCenterLine {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.65) 0px,
+    rgba(0, 0, 0, 0.65) 1px,
+    transparent 1px,
+    transparent 11px
+  );
+}
+
+/* Current time: short, vertically centred tick */
+.solBarCurrentTick {
+  position: absolute;
+  top: 50%;
+  width: 2px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  background: white;
+}
+
+/* Current time label — top half, centred on tick */
+.solBarCurrentLabel {
+  position: absolute;
+  top: 8px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-family: "Jura", sans-serif;
+  font-weight: 600;
+  color: rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Sunrise / sunset ticks — short, vertically centred */
+.solBarEventTick {
+  position: absolute;
+  top: 50%;
+  width: 1.5px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.7);
+}
+
+/* Sunrise / sunset labels — bottom half, centred on their tick */
+.solBarEventLabel {
+  position: absolute;
+  top: calc(50% + 22px);
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-family: "Jura", sans-serif;
+  color: rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ── Info rows ──────────────────────────────────────────── */
+
+.infoRows {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.infoRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 86px;
+}
+
+.infoLabel {
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.infoValue {
+  font-family: "Jura", sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+
+@media (max-width: 980px) {
+  body {
+    overflow: auto;
+  }
+  .stage {
+    align-items: center;
+    justify-content: center;
+  }
+  .clockCard {
+    width: min(440px, calc(100vw - 32px));
+    gap: 28px;
+  }
+  .clockHeader {
+    gap: 24px;
+  }
+}

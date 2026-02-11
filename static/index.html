@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mars Clock (Static)</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="stage">
+        <div class="left">
+          <canvas id="marsCanvas" aria-label="3D Mars scene"></canvas>
+        </div>
+
+        <div class="right">
+          <div class="topRow">
+            <div class="dateChip">30/16/25 YMD</div>
+            <label class="tzPicker" aria-label="Mars timezone selector">
+              <span class="tzLabel">Timezone</span>
+              <select id="tzSelect">
+                <option value="0">Coordinated Mars Time (MTC)</option>
+                <option value="-1">Timezone -1</option>
+                <option value="1" selected>Timezone +1</option>
+                <option value="2">Timezone +2</option>
+                <option value="3">Timezone +3</option>
+                <option value="4">Timezone +4</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="clockCard">
+            <div class="bigTimeRow">
+              <div class="bigTime mono" id="marsTime">--:--:--</div>
+              <div class="bigTimeMax" id="marsTimeMax">/24:36:22</div>
+            </div>
+
+            <div class="grid">
+              <div class="row">
+                <div class="label">Sols-to-date</div>
+                <div class="value" id="solsToDate">—</div>
+              </div>
+              <div class="row">
+                <div class="label">Earth–Mars Time Delta</div>
+                <div class="value" id="delta">—</div>
+              </div>
+              <div class="row">
+                <div class="label">Earth UTC</div>
+                <div class="value" id="earthUtc">—</div>
+              </div>
+              <div class="row">
+                <div class="label">Coordinated Mars Time (MTC)</div>
+                <div class="value" id="mtc">—</div>
+              </div>
+              <div class="row">
+                <div class="label">Mars Sol Date (MSD)</div>
+                <div class="value" id="msd">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="footerNote">
+            <div class="muted">
+              Mars sol length: <span class="mono">24:39:35</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
+
